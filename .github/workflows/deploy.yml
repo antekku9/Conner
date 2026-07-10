@@ -1,4 +1,4 @@
-name: Deploy Vite Site to Net-Partner
+name: Deploy Vite Site to Net-Partner via SFTP
 
 on:
   push:
@@ -43,12 +43,13 @@ jobs:
       - name: Build
         run: pnpm run build
 
-      - name: 📂 Sync files to Plesk via SFTP
-        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+      - name: 📂 Sync files to Plesk via Dedicated SFTP
+        uses: wlixcc/SFTP-Deploy-Action@v1.2.4
         with:
-          server: ${{ secrets.FTP_SERVER }}
           username: ${{ secrets.FTP_USERNAME }}
           password: ${{ secrets.FTP_PASSWORD }}
+          server: ${{ secrets.FTP_SERVER }}
           port: 22
-          local-dir: ./dist/
-          server-dir: /httpdocs/
+          local_path: './dist/*'
+          remote_path: '/httpdocs'
+          sftp_only: true
