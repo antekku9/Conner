@@ -1,21 +1,12 @@
-name: Deploy to GitHub Pages
+name: Deploy Vite Site to Net-Partner
 
 on:
   push:
     branches:
       - main
 
-permissions:
-  contents: read
-  pages: write
-  id-token: write
-
-concurrency:
-  group: "pages"
-  cancel-in-progress: false
-
 jobs:
-  build:
+  build-and-deploy:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -50,24 +41,13 @@ jobs:
 
       - name: Build
         run: pnpm run build
-        env:
-          VITE_BASE_URL: /Conner/
+        # Usunęliśmy VITE_BASE_URL, bo strona będzie w głównym katalogu domeny conner.pl
 
-      - name: Setup Pages
-        uses: actions/configure-pages@v4
-
-      - name: Upload artifact
-        uses: actions/upload-pages-artifact@v3
+      - name: 📂 Sync files to Plesk via FTP
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
-          path: './dist'
-
-  deploy:
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    runs-on: ubuntu-latest
-    needs: build
-    steps:
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v4
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          local-dir: ./dist/
+          server-dir: /httpdocs/ # Standardowy folder na publiczne pliki w panelu Plesk
