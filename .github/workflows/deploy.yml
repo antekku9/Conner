@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - main
+  workflow_dispatch:
 
 jobs:
   build-and-deploy:
@@ -41,13 +42,13 @@ jobs:
 
       - name: Build
         run: pnpm run build
-        # Usunęliśmy VITE_BASE_URL, bo strona będzie w głównym katalogu domeny conner.pl
 
-      - name: 📂 Sync files to Plesk via FTP
+      - name: 📂 Sync files to Plesk via SFTP
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
           server: ${{ secrets.FTP_SERVER }}
           username: ${{ secrets.FTP_USERNAME }}
           password: ${{ secrets.FTP_PASSWORD }}
+          port: 22
           local-dir: ./dist/
-          server-dir: /httpdocs/ # Standardowy folder na publiczne pliki w panelu Plesk
+          server-dir: /httpdocs/
