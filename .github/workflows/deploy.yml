@@ -43,7 +43,7 @@ jobs:
       - name: Build
         run: pnpm run build
 
-      - name: 📂 Sync files to Plesk via Dedicated SFTP
+      - name: 📂 Sync files to Plesk via Absolute SFTP Path
         uses: wlixcc/SFTP-Deploy-Action@v1.2.4
         with:
           username: ${{ secrets.FTP_USERNAME }}
@@ -51,5 +51,5 @@ jobs:
           server: ${{ secrets.FTP_SERVER }}
           port: 22
           local_path: './dist/*'
-          remote_path: '/ConnerStrona'
+          remote_path: '/var/www/vhosts/conner.pl/ConnerStrona' # <--- Absolutna ścieżka struktury Plesk
           sftp_only: true
