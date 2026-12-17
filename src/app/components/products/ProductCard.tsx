@@ -22,7 +22,9 @@ export function ProductCard({ product }: ProductCardProps) {
         <ImageWithFallback
           src={product.image}
           alt={product.name}
-          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+          className={`w-full h-full ${
+            product.image === '/armis-100-solid.jpg' ? 'object-contain p-4' : 'object-cover'
+          } group-hover:scale-105 transition-transform duration-300`}
         />
         {product.oldPrice && (
           <div className="absolute top-3 right-3 bg-red-500 text-white px-3 py-1 rounded-full text-sm font-bold shadow-lg">
