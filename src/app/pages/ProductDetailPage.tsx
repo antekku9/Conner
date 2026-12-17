@@ -11,7 +11,7 @@ export default function ProductDetailPage() {
   const product = slug ? getProductBySlug(slug) : null;
 
   // Stan dla głównego zdjęcia w galerii
-  const [mainImage, setMainImage] = useState<string>('');
+  const [mainImage, setMainImage] = useState<string>(product?.image ?? '');
 
   // Ustawienie głównego zdjęcia przy załadowaniu produktu
   useEffect(() => {
