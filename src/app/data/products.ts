@@ -167,7 +167,7 @@ export const products: Product[] = [
     price: 4899,
     shortDescription: 'Wielozadaniowość bez granic. Procesor i7, 32GB RAM i Wi-Fi.',
     description: 'Maszyna do zadań specjalnych. Nieważne, czy analizujesz wielkie zbiory danych, pracujesz w zaawansowanym środowisku wirtualnym czy zarządzasz skomplikowanymi projektami. Zapas pamięci operacyjnej (32GB) i procesor i7 dbają o absolutny brak opóźnień. Wbudowane moduły bezprzewodowe pozwalają na elastyczne ustawienie stacji w nowoczesnym biurze.',
-    image: '/Komputery.webp',
+    image: '/Oberon-Pro-Glass.webp',
     badges: ['Dla Profesjonalistów'],
     specs: [
       { label: 'Procesor', value: 'Intel Core i7-14700' },
