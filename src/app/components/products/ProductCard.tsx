@@ -23,7 +23,7 @@ export function ProductCard({ product }: ProductCardProps) {
           src={product.image}
           alt={product.name}
           className={`w-full h-full ${
-            product.image === '/armis-100-solid.jpg' ? 'object-contain p-4' : 'object-cover'
+            product.id === 'wc-business' ? 'object-contain p-4' : product.image === '/armis-100-solid.webp' ? 'object-contain p-4' : 'object-cover'
           } group-hover:scale-105 transition-transform duration-300`}
         />
         {product.oldPrice && (
