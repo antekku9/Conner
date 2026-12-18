@@ -124,7 +124,7 @@ export const products: Product[] = [
     price: 2199,
     shortDescription: 'Niezawodna stacja biurowa z obsługą wielu monitorów.',
     description: 'Idealny koń pociągowy do zadań administracyjnych, księgowości czy obsługi klienta. Dzięki zastosowaniu wydajnego procesora i3 12. generacji oraz dodatkowej karty graficznej, zyskujesz płynną pracę w aplikacjach biurowych i możliwość bezproblemowego podłączenia kilku monitorów jednocześnie.',
-    image: '/armis-100-solid.jpg',
+    image: '/armis-100-solid.webp',
     specs: [
       { label: 'Procesor', value: 'Intel Core i3-12100F' },
       { label: 'Karta graficzna', value: 'Dedykowana (np. GeForce 210)' },
@@ -146,7 +146,7 @@ export const products: Product[] = [
     price: 3499,
     shortDescription: 'Wydajność i5 14. generacji dla płynnego multitaskingu w firmie.',
     description: 'Stworzony dla pracowników, którzy na co dzień korzystają z wielu zasobożernych aplikacji jednocześnie. 14-rdzeniowy (w modelu i5-14600) procesor gwarantuje, że arkusze kalkulacyjne, bazy danych i przeglądarka z dziesiątkami zakładek będą działać błyskawicznie.',
-    image: '/armis-100-solid.jpg',
+    image: '/armis-100-solid.webp',
     specs: [
       { label: 'Procesor', value: 'Intel Core i5-14600' },
       { label: 'Pamięć RAM', value: '16GB DDR4' },
